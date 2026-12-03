@@ -27,6 +27,7 @@
 /* Hallmark · polish v2.0.0 · genre playful · theme: the Misprint template by request, in black, silver and gold */
 /* Hallmark · pre-emit critique: P4 H4 E4 S3 R3 V4 · weakest: S, the game cards stay blank until real art lands */
 /* Hallmark · dropped mailto:hello@easybitz.example · it was a stand-in, replaced by the studio address info.easybitz@gmail.com */
+/* Hallmark · dropped https://8b.com/ · the owner removed the visible template credit; the MIT notice stays in the head comment and LICENSE */
 /* Hallmark · waive 79 · the space below the hero actions holds the extruded go! letters · they sit in the sticky stage behind the header, so the linter reads that space as empty */
 /* Hallmark · waive 24b · nav offsets use 14px plus 3rem · these offsets clear the fixed nav bar height carried over from Misprint */
 /* Hallmark · answered F8 · the seven scroll scenes are the Misprint motion the owner picked this template for */
@@ -532,6 +533,8 @@
   /* Dark build of the print treatment: photos go cyan duotone for mice and show true colour on hover; touch screens always see true colour */
   .m-print { background: var(--color-4); }
   .m-print::after { content: none; }
+  /* touch screens have no hover to reveal colour, so photos start in full colour; the template base greys them */
+  .m-print__img { filter: none; mix-blend-mode: normal; }
   @media (hover: hover) and (pointer: fine) {
     .m-print__img { filter: grayscale(1) contrast(1.12); transition: filter .3s ease; }
     .m-print::after { content: ""; background: var(--color-3); mix-blend-mode: multiply; transition: opacity .3s ease; }
@@ -853,7 +856,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
   </div>
 </section>
 </main>
-<!-- footer: studio line, links, copyright with the Design: 8B credit and a giant extruded wordmark (animation: scene:footer) -->
+<!-- footer: studio line, links, copyright and a giant extruded wordmark (animation: scene:footer) -->
 <footer id="footer" data-8b-section="footer" class="footer">
   <div class="footer__corners">
     <p class="m-text-3">easybitz studios, games, 3d animation and stories</p>
@@ -865,7 +868,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       <a class="m-link" href="#print-room">shorts</a>
       <a class="m-link" href="#contact">say hi</a>
     </nav>
-    <p class="m-text-3 footer__note">© <span id="year">2026</span> EasyBitz Studios<br>Psst… try ↑↑↓↓←→←→BA<br>Design: <a href="https://8b.com/" style="color:inherit" data-8b-credit>8B</a></p>
+    <p class="m-text-3 footer__note">© <span id="year">2026</span> EasyBitz Studios<br>Psst… try ↑↑↓↓←→←→BA</p>
   </div>
   <div class="footer__mark" aria-hidden="true">
     <svg class="xword footer__svg" viewBox="0 -75 1600 575" focusable="false">
