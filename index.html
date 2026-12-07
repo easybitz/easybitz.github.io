@@ -479,7 +479,7 @@ html:has(.mnav:not([hidden])) { overflow: hidden; }
       <h2 class="h2">A clear process, with no surprises.</h2>
     </div>
     <ol class="steps">
-      <li class="step" data-reveal style="--d:0"><span class="step__num">01</span><h3 class="h3">Discover</h3><p>We learn your goals, audience, platforms and budget, then send back a clear scope and timeline.</p></li>
+      <li class="step" data-reveal style="--d:0"><span class="step__num">01</span><h3 class="h3">Discover</h3><p>We learn your goals, audience and platforms, then send back a clear scope and timeline.</p></li>
       <li class="step" data-reveal style="--d:1"><span class="step__num">02</span><h3 class="h3">Prototype</h3><p>A playable build early on, so you feel the core loop before we invest in art and content.</p></li>
       <li class="step" data-reveal style="--d:2"><span class="step__num">03</span><h3 class="h3">Build &amp; polish</h3><p>Art, levels, sound, UI and juice, with regular builds for you to play and review.</p></li>
       <li class="step" data-reveal style="--d:3"><span class="step__num">04</span><h3 class="h3">Launch &amp; support</h3><p>Store and portal publishing, SDK and ads setup, then updates based on real player data.</p></li>
@@ -530,7 +530,6 @@ html:has(.mnav:not([hidden])) { overflow: hidden; }
       <details class="faq__item"><summary>What kind of projects do you take on?<span class="faq__sign" aria-hidden="true"></span></summary><p>Casual and hyper-casual web games, mobile games, branded or advergames, HTML5 ports, and 3D art or animation for games and video. If it’s fun and playable, we’re interested.</p></details>
       <details class="faq__item"><summary>Which platforms and tools do you use?<span class="faq__sign" aria-hidden="true"></span></summary><p>HTML5/JavaScript for web, Unity for mobile, and Blender for 3D. We ship to Google Play and web game portals such as Playgama, with their SDKs, ads and leaderboards integrated.</p></details>
       <details class="faq__item"><summary>How long does a game take?<span class="faq__sign" aria-hidden="true"></span></summary><p>A focused casual game usually takes a few weeks; bigger projects take longer. After a short call we send a scope with milestones so you know exactly what to expect.</p></details>
-      <details class="faq__item"><summary>How much does it cost?<span class="faq__sign" aria-hidden="true"></span></summary><p>It depends on scope, art style and platforms. Tell us about your idea and budget and we’ll come back with a clear, fixed quote.</p></details>
       <details class="faq__item"><summary>Who owns the game when it’s done?<span class="faq__sign" aria-hidden="true"></span></summary><p>For client work, you do. We agree on ownership and source-code handover upfront, in writing.</p></details>
     </div>
   </div>
@@ -557,8 +556,7 @@ html:has(.mnav:not([hidden])) { overflow: hidden; }
             <label class="field"><span>Your name</span><input name="name" type="text" autocomplete="name" required></label>
             <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" required></label>
           </div>
-          <div class="form__row">
-            <label class="field"><span>Project type</span>
+          <label class="field"><span>Project type</span>
               <select name="type">
                 <option>Web / HTML5 game</option>
                 <option>Mobile game</option>
@@ -567,16 +565,6 @@ html:has(.mnav:not([hidden])) { overflow: hidden; }
                 <option>Something else</option>
               </select>
             </label>
-            <label class="field"><span>Budget</span>
-              <select name="budget">
-                <option>Not sure yet</option>
-                <option>Under $1,000</option>
-                <option>$1,000 to $5,000</option>
-                <option>$5,000 to $15,000</option>
-                <option>$15,000+</option>
-              </select>
-            </label>
-          </div>
           <label class="field"><span>Tell us about your project</span><textarea name="message" rows="4" required></textarea></label>
           <button class="btn btn--primary" type="submit">Send enquiry <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
           <p class="form__status" role="status"></p>
@@ -651,7 +639,7 @@ html:has(.mnav:not([hidden])) { overflow: hidden; }
     e.preventDefault();
     if (!form.checkValidity()) { form.reportValidity(); return; }
     const d = new FormData(form);
-    const body = `${d.get('message')}\n\nProject type: ${d.get('type')}\nBudget: ${d.get('budget')}\n\n${d.get('name')} <${d.get('email')}>`;
+    const body = `${d.get('message')}\n\nProject type: ${d.get('type')}\n\n${d.get('name')} <${d.get('email')}>`;
     location.href = `mailto:info.easybitz@gmail.com?subject=${encodeURIComponent(`Project enquiry: ${d.get('type')} (${d.get('name')})`)}&body=${encodeURIComponent(body)}`;
     status.textContent = 'Your email app should open with the enquiry ready to send. Or write to us directly at info.easybitz@gmail.com.';
   });
